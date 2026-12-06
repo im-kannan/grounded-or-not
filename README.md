@@ -22,6 +22,38 @@ The command prints a JSON array with `claim`, `verdict`, `evidence`, and
 `explanation` fields for each claim. Verdicts are `Supported`,
 `Partially supported`, `Contradicted`, or `Unsupported`.
 
+## Verdicts
+
+- **Supported:** The reference directly supports the claim.
+- **Partially supported:** Some details are supported, but the complete claim is not.
+- **Contradicted:** The reference contains a detectable conflicting fact.
+- **Unsupported:** No sufficiently relevant supporting evidence was found.
+
+Example output from the CLI command above:
+
+```json
+[
+  {
+    "claim": "Customers may cancel an order within 30 days of purchase.",
+    "verdict": "Supported",
+    "evidence": "Customers may cancel an order within 30 days of purchase.",
+    "explanation": "The complete claim appears as a direct phrase in the reference, and its extracted numerical details and polarity align."
+  },
+  {
+    "claim": "Customers receive a free replacement.",
+    "verdict": "Unsupported",
+    "evidence": null,
+    "explanation": "No sufficiently relevant reference sentence was found for this claim."
+  },
+  {
+    "claim": "Customers may cancel an order within 30 days and receive a full refund.",
+    "verdict": "Partially supported",
+    "evidence": "Customers may cancel an order within 30 days of purchase.",
+    "explanation": "The reference matches some claim details, but does not directly establish the complete claim and all of its qualifications."
+  }
+]
+```
+
 ## Test
 
 Run the standard-library test suite from the project root:
