@@ -1,0 +1,2 @@
+Customers may cancel an order within 30 days of purchase.
+Customers are eligible for a refund when an order is cancelled within that period.
